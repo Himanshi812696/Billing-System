@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvoicePro - Billing System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <style>
+
+.modal {
+  z-index: 2000 ;
+}
+
+.modal-backdrop {
+  z-index: 1999 ;
+}
+
+
+body.modal-open {
+  overflow: hidden ;
+}
+</style>
+    
+  </head>
+<body class="light-mode" >
+
+
+    <!-- Login Page --> 
+    <div id="login-page" class="auth-page"style="min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: url('Billing_p1.png') no-repeat center center/cover;">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="text-center mb-4">
+                    <i class="fas fa-file-invoice-dollar fa-3x text-primary mb-3"></i>
+                    <h2 class="auth-title">InvoicePro</h2>
+                    <p class="text-muted" style="color:#ffffff !important;">Modern Billing Solution</p>
+
+                </div>
+                
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label for="login-username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="login-username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3">Sign In</button>
+                    <div class="text-center">
+                        <a href="#" id="show-signup">Don't have an account? Sign up</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="auth-page d-none"style="min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: url('Billing_p1.png') no-repeat center center/cover;">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="text-center mb-4">
+                    <i class="fas fa-file-invoice-dollar fa-3x text-primary mb-3"></i>
+                    <h2 class="auth-title">Create Account</h2>
+                    <p class="text-muted"style="color:#ffffff !important;">Join InvoicePro today</p>
+                </div>
+                
+                <form id="signup-form" action="SignupServlet" method="post">
+    <div class="mb-3">
+        <label for="signup-username" class="form-label">Username</label>
+        <input type="text" class="form-control" id="signup-username" name="username" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="signup-email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="signup-email" name="email" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="signup-password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="signup-password" name="password" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="confirm-password" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirm-password" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 mb-3">Create Account</button>
+
+    <div class="text-center">
+        <a href="#" id="show-login">Already have an account? Sign in</a>
+    </div>
+</form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="d-none">
+        <!-- Navigation -->
+        <!--<nav class="navbar navbar-expand-lg navbar-dark bg-primary">-->
+        <nav class="navbar navbar-expand-lg">
+        
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-file-invoice-dollar me-2"></i>
+                    InvoicePro
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-page="dashboard-home">
+                                <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-page="create-bill">
+                                <i class="fas fa-plus-circle me-1"></i> Create Bill
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-page="view-bills">
+                                <i class="fas fa-list me-1"></i> View Bills
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-page="customers">
+                                <i class="fas fa-users me-1"></i> Customers
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-page="items">
+                                <i class="fas fa-boxes me-1"></i> Items
+                            </a>
+                        </li>
+                    </ul>
+                    <li class="nav-item me-3">
+    <button id="themeToggle" class="btn btn-outline-light" title="Toggle Theme">
+        <i class="bi bi-moon"></i>
+    </button>
+</li>
+                    
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-1"></i> <span id="user-name">User</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Home -->
+        <div id="dashboard-home" class="page-content">
+            <div class="container-fluid py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Dashboard</h2>
+                    <div class="d-flex">
+                        <button class="btn btn-primary me-2" data-page="create-bill">
+                            <i class="fas fa-plus me-1"></i> New Bill
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-primary">
+                                        <i class="fas fa-file-invoice"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h5 class="card-title mb-0" id="total-bills">0</h5>
+                                        <p class="text-muted mb-0">Total Bills</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-success">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h5 class="card-title mb-0" id="total-customers">0</h5>
+                                        <p class="text-muted mb-0">Customers</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-warning">
+                                        <i class="fas fa-boxes"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h5 class="card-title mb-0" id="total-items">0</h5>
+                                        <p class="text-muted mb-0">Items</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-info">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Recent Bills -->
+                <div class="row">
+                    <div class="col-md-8 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Sales Overview</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="salesChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Recent Bills</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush" id="recent-bills-list">
+                                    <!-- Recent bills will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Bill Page -->
+        <div id="create-bill" class="page-content d-none">
+            <div class="container-fluid py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Create New Bill</h2>
+                    <button class="btn btn-outline-secondary" data-page="dashboard-home">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+                    </button>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Bill Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="bill-form">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+  <label for="customerName" class="form-label">Customer Name</label>
+  <input type="text" class="form-control" id="customerName" name="customerName" placeholder="Enter customer name" required>
+</div>
+
+<div class="mb-3">
+  <label for="customerMobile" class="form-label">Customer Mobile Number</label>
+  <input type="text" class="form-control" id="customerMobile" name="customerMobile" placeholder="Enter mobile number" required>
+</div>
+
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="bill-date" class="form-label">Date</label>
+                                            <input type="date" class="form-control" id="bill-date" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Items</label>
+                                        <div id="bill-items">
+                                            <div class="bill-item row mb-2">
+                                                <div class="col-md-5">
+                                                    <select class="form-select item-select" required>
+                                                        <option value="">Select Item</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <input type="number" class="form-control item-quantity" min="1" value="1" required>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <input type="number" class="form-control item-price" step="0.01" readonly>
+                                               </div>
+                                                <div class="col-md-2">
+                                                    <input type="text" class="form-control item-total" readonly>
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <button type="button" class="btn btn-danger btn-sm remove-item">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="button" id="add-item" class="btn btn-outline-primary btn-sm mt-2">
+                                            <i class="fas fa-plus me-1"></i> Add Item
+                                        </button>
+                                    </div>
+
+                                    <div class="row mt-4">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="bill-notes" class="form-label">Notes</label>
+                                                <textarea class="form-control" id="bill-notes" rows="3"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="bill-summary">
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span>Subtotal:</span>
+                                                    <span id="bill-subtotal">0.00</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span>GST (18%):</span>
+                                                    <span id="bill-gst">0.00</span>
+                                                </div>
+                                                <hr>
+                                                <div class="d-flex justify-content-between fw-bold">
+                                                    <span>Grand Total:</span>
+                                                    <span id="bill-total">0.00</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <button type="submit" class="btn btn-primary me-2">
+                                            <i class="fas fa-save me-1"></i> Save Bill
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary" id="reset-bill">
+                                            <i class="fas fa-redo me-1"></i> Reset
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Bills Page -->
+        <div id="view-bills" class="page-content d-none">
+    <div class="container-fluid py-4">
+        <div class="card">
+            <div class="card-body">
+                <div id="view-bills-container">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="bills-table">
+                            <thead>
+                                <tr>
+                                    <th>Bill ID</th>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Bills will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+                
+        <!-- Customers Page -->
+        <div id="customers" class="page-content d-none">
+            <div class="container-fluid py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Customers</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
+                        <i class="fas fa-plus me-1"></i> Add Customer
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="customers-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Contact</th>
+                                        <th>Address</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Customers will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Items Page -->
+        <div id="items" class="page-content d-none">
+            <div class="container-fluid py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Items</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addItemModal">
+                        <i class="fas fa-plus me-1"></i> Add Item
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="items-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Items will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- ✅ Add Customer Modal -->
+<div class="modal fade" id="addCustomerModal" tabindex="-1" aria-labelledby="addCustomerLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addCustomerLabel">Add New Customer</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="add-customer-form">
+          <div class="mb-3">
+            <label for="customer-name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="customer-name" required>
+          </div>
+          <div class="mb-3">
+            <label for="customer-contact" class="form-label">Contact</label>
+            <input type="text" class="form-control" id="customer-contact" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="save-customer">Save Customer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ✅ Add Item Modal -->
+<div class="modal fade" id="addItemModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add New Item</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="add-item-form">
+          <div class="mb-3">
+            <label for="item-name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="item-name" required>
+          </div>
+          <div class="mb-3">
+            <label for="item-price" class="form-label">Price</label>
+            <input type="number" class="form-control" id="item-price" step="0.01" min="0" required>
+          </div>
+          <div class="mb-3">
+            <label for="item-stock" class="form-label">Stock</label>
+            <input type="number" class="form-control" id="item-stock" min="0" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="save-item">Save Item</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- View Bill Modal -->
+    <div class="modal" id="viewBillModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Invoice #<span id="invoice-number"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="invoice-content">
+                        <!-- Invoice content will be populated here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="download-pdf">
+                        <i class="fas fa-download me-1"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Bootstrap JS  -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ✅ Chart.js (optional, for charts) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+   <script>
+document.addEventListener("click", (e) => {
+  console.log("Clicked element:", e.target);
+});
+</script>
+   
+   
+   <script>
+document.getElementById("signup-form").addEventListener("submit", function(e) {
+    const pass = document.getElementById("signup-password").value;
+    const confirm = document.getElementById("confirm-password").value;
+
+    if (pass !== confirm) {
+        e.preventDefault();
+        alert("Passwords do not match!");
+    }
+});
+</script>
+   
+
+</body>
+</html>

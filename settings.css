@@ -1,0 +1,25 @@
+body {
+  background-color: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+}
+
+h3 {
+  letter-spacing: 0.5px;
+}
